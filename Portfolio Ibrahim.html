@@ -1,0 +1,404 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Portfolio Ibrahim</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Mise en page : une colonne éditoriale, hero en deux blocs (texte + fiche stack), sections séparées par de simples filets. */
+:root {
+  --bg: #F2F4F7;
+  --surface: #FFFFFF;
+  --fg: #0F1B3D;
+  --muted: #546080;
+  --line: #D3D9E6;
+  --accent: #E8A317;
+  --accent-ink: #1A1300;
+  --link: #1F3A8A;
+  --ok: #1E7A4C;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1226; --surface: #131C38; --fg: #EEF1F8; --muted: #9AA6C4;
+    --line: #26325A; --accent: #F2B83B; --accent-ink: #1A1300; --link: #9DB2FF; --ok: #5FD39A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1226; --surface: #131C38; --fg: #EEF1F8; --muted: #9AA6C4;
+  --line: #26325A; --accent: #F2B83B; --accent-ink: #1A1300; --link: #9DB2FF; --ok: #5FD39A;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font: 400 1rem/1.6 var(--font-body);
+  padding-block: 0 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 68rem; margin-inline: auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.3rem, 6vw, 4rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--link); }
+.label { font: 500 0.75rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.25rem; flex-wrap: wrap; }
+nav .mark { font: 700 1.15rem var(--font-display); }
+nav .mark i { display: inline-block; width: .6rem; height: .6rem; background: var(--accent); border-radius: 50%; margin-right: .45rem; }
+nav .right { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+nav a { color: var(--fg); text-decoration: none; font-weight: 500; font-size: .95rem; }
+nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lang { display: inline-flex; border: 1.5px solid var(--fg); border-radius: 6px; overflow: hidden; }
+.lang button { font: 500 .8rem var(--font-mono); padding: .35rem .65rem; border: 0; background: transparent; color: var(--fg); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; align-items: center; padding-block: 3rem 4rem; }
+.hero .lead { font-size: 1.15rem; color: var(--muted); max-width: 34rem; margin-top: 1.25rem; }
+.hero .lead strong { color: var(--fg); font-weight: 600; }
+.cta-row { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; font: 600 1rem var(--font-body); padding: .8rem 1.3rem; border-radius: 6px; border: 2px solid var(--fg); text-decoration: none; cursor: pointer; background: transparent; color: var(--fg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:hover { transform: translateY(-1px); }
+.facts { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 2.25rem; }
+.facts span { font: 500 .8rem var(--font-mono); color: var(--muted); }
+
+.phone { justify-self: center; width: min(100%, 19rem); background: var(--surface); border: 2px solid var(--fg); border-radius: 28px; padding: 1.6rem 1.3rem 1.7rem; box-shadow: 8px 8px 0 var(--accent); }
+.stackcard { margin: 0; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .75rem 1rem; }
+.stackcard dt { font: 500 .75rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: .15rem; }
+.stackcard dd { margin: 0; font-weight: 500; }
+
+section { padding-block: 3.5rem; border-top: 1.5px solid var(--line); }
+section > .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem; margin-bottom: 2.25rem; }
+section > .head p { color: var(--muted); max-width: 38rem; align-self: end; }
+
+.offer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.offer div { padding-top: 1rem; border-top: 3px solid var(--fg); }
+.offer h3 { margin-bottom: .5rem; }
+.offer p { color: var(--muted); font-size: .97rem; }
+
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 1.5rem; display: flex; flex-direction: column; gap: .9rem; min-width: 0; }
+.card .meta { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.pill { font: 500 .72rem var(--font-mono); padding: .2rem .55rem; border-radius: 99px; border: 1.5px solid var(--line); color: var(--muted); }
+.pill.live { border-color: var(--accent); color: var(--fg); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.card p { color: var(--muted); }
+.card ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .95rem; }
+.card ul li + li { margin-top: .25rem; }
+.card.empty { border-style: dashed; background: transparent; justify-content: center; }
+
+.steps { --stepword: "Étape"; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; counter-reset: s; }
+.steps li { counter-increment: s; padding-top: 1rem; border-top: 3px solid var(--accent); }
+.steps li::before { content: var(--stepword) " " counter(s); font: 500 .75rem var(--font-mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; display: block; margin-bottom: .4rem; }
+.steps h3 { font-size: 1.1rem; margin-bottom: .35rem; }
+.steps p { color: var(--muted); font-size: .93rem; }
+
+.stack { display: flex; gap: .6rem; flex-wrap: wrap; }
+.stack span { font: 500 .9rem var(--font-mono); padding: .45rem .8rem; border: 1.5px solid var(--fg); border-radius: 6px; }
+
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem; }
+.about p + p { margin-top: 1rem; }
+.about p { max-width: 40rem; }
+
+.brief { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+.brief form { display: grid; gap: .9rem; min-width: 0; }
+.brief label { font-weight: 600; font-size: .9rem; display: block; margin-bottom: .25rem; }
+.brief input, .brief select, .brief textarea { width: 100%; font: 400 1rem var(--font-body); padding: .65rem .75rem; border: 1.5px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); }
+.brief textarea { min-height: 5rem; resize: vertical; }
+.out { background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.out pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 400 .92rem/1.6 var(--font-body); flex: 1; }
+.out .row { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+.out .status { font-size: .85rem; color: var(--ok); }
+
+footer { padding-top: 2rem; border-top: 1.5px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 52rem) {
+  .hero, section > .head, .about, .brief, .work { grid-template-columns: minmax(0, 1fr); }
+  .offer { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { gap: 2.5rem; padding-block: 1.5rem 3rem; }
+}
+@media (max-width: 30rem) { .steps { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+</style>
+
+<div class="wrap">
+  <nav>
+    <span class="mark"><i></i>Ibrahim</span>
+    <div class="right">
+      <ul>
+        <li><a href="#offre" data-en="Offer">Offre</a></li>
+        <li><a href="#realisations" data-en="Work">Réalisations</a></li>
+        <li><a href="#methode" data-en="Process">Méthode</a></li>
+        <li><a href="#contact" data-en="Contact">Contact</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" id="lang-fr" aria-pressed="true">FR</button>
+        <button type="button" id="lang-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <p class="label" data-en="PHP / Laravel web developer · Bobo-Dioulasso, Burkina Faso">Développeur web PHP / Laravel · Bobo-Dioulasso, Burkina Faso</p>
+      <h1 style="margin-top:1rem" data-en="I build websites and web applications with Laravel.">Je développe des sites et des applications web avec Laravel.</h1>
+      <p class="lead" data-en="Showcase sites, &lt;strong&gt;admin dashboards&lt;/strong&gt; and custom platforms for businesses and project owners. Structured code, interfaces that are &lt;strong&gt;fast on mobile&lt;/strong&gt;, and every feature tested before the next one.">Sites vitrines, <strong>espaces d'administration</strong> et plateformes sur mesure pour des entreprises et des porteurs de projets. Un code structuré, des interfaces <strong>rapides sur mobile</strong>, et chaque fonctionnalité testée avant la suivante.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#contact" data-en="Describe my project">Décrire mon projet</a>
+        <a class="btn" href="#realisations" data-en="See my work">Voir mes réalisations</a>
+      </div>
+      <div class="facts">
+        <span>PHP · Laravel · MySQL</span>
+        <span data-en="Software engineering student, Université Aube Nouvelle">Étudiant en génie logiciel, Université Aube Nouvelle</span>
+        <span data-en="French · English">Français · Anglais</span>
+      </div>
+    </div>
+    <div class="phone" aria-label="Stack">
+      <p class="label" data-en="Main stack">Stack principale</p>
+      <h3 style="margin-block:.6rem 1.1rem" data-en="What I use every day">Ce que j'utilise au quotidien</h3>
+      <dl class="stackcard">
+        <dt>Back-end</dt><dd>PHP, Laravel 12, Eloquent</dd>
+        <dt>Front-end</dt><dd>Blade, Tailwind CSS, JavaScript</dd>
+        <dt data-en="Data">Données</dt><dd>MySQL, migrations, seeders</dd>
+        <dt data-en="Tools">Outils</dt><dd>VS Code, Git, GitHub</dd>
+      </dl>
+    </div>
+  </header>
+
+  <section id="offre">
+    <div class="head">
+      <h2 data-en="What I deliver">Ce que je livre</h2>
+      <p data-en="From a showcase site to a full platform. Every project is delivered ready to go online, with a clean database and an admin area so you can manage your own content.">Du site de présentation à la plateforme complète. Chaque projet est livré prêt à être mis en ligne, avec une base de données propre et une administration pour gérer vous-même vos contenus.</p>
+    </div>
+    <div class="offer">
+      <div>
+        <h3 data-en="Showcase sites">Sites vitrines</h3>
+        <p data-en="Public pages, contact form, quote requests, a portfolio of your projects. Designed for phones first.">Pages publiques claires, formulaire de contact, demande de devis, portfolio de vos projets. Pensés d'abord pour le téléphone.</p>
+      </div>
+      <div>
+        <h3 data-en="Custom administration">Administration sur mesure</h3>
+        <p data-en="A secure area to manage services, projects, messages, quotes and site settings, without touching code.">Un espace sécurisé pour gérer services, projets, messages, devis et paramètres du site, sans toucher au code.</p>
+      </div>
+      <div>
+        <h3 data-en="Web platforms">Plateformes web</h3>
+        <p data-en="Marketplaces, matchmaking, management tools. Together we define a realistic first scope, then grow it.">Marketplaces, mises en relation, outils de gestion. On cadre ensemble un premier périmètre réaliste, puis on le fait grandir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="realisations">
+    <div class="head">
+      <h2 data-en="Work">Réalisations</h2>
+      <p data-en="Two projects I'm building: a showcase site with a Laravel admin area, and a launch page for an app.">Deux projets que je construis : un site vitrine avec administration en Laravel, et une page de lancement pour une application.</p>
+    </div>
+    <div class="work">
+      <article class="card">
+        <div class="meta"><span class="label" data-en="Landing page">Landing page</span><span class="pill live" data-en="Waitlist">Liste d'attente</span></div>
+        <h3>Popote</h3>
+        <p data-en="Launch page for a food marketplace app designed for Bobo-Dioulasso.">Page de lancement d'une application de marketplace alimentaire pensée pour Bobo-Dioulasso.</p>
+        <ul>
+          <li data-en="Waitlist form: name and WhatsApp number">Formulaire de liste d'attente : nom et numéro WhatsApp</li>
+          <li data-en="Clean HTML and CSS design focused on sign-ups">Design épuré en HTML et CSS, centré sur l'inscription</li>
+          <li data-en="Readable and fast on phones">Lisible et rapide sur téléphone</li>
+        </ul>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="label" data-en="Showcase site + admin">Site vitrine + administration</span><span class="pill" data-en="In progress">En cours</span></div>
+        <h3>RysoTech</h3>
+        <p data-en="Official website of a digital services brand: public pages and an admin area.">Site officiel d'une marque de services numériques : pages publiques et espace d'administration.</p>
+        <ul>
+          <li data-en="Home, about, services, portfolio, contact, quote request">Accueil, à propos, services, portfolio, contact, demande de devis</li>
+          <li data-en="Admin for services, projects, messages and quotes">Administration des services, projets, messages et devis</li>
+          <li>Laravel 12, Blade, Tailwind CSS, MySQL</li>
+        </ul>
+      </article>
+      <article class="card empty">
+        <span class="label" data-en="Next project">Prochaine réalisation</span>
+        <h3 data-en="Your web project">Votre projet web</h3>
+        <p data-en="A site or app to launch? Tell me about it in the form below.">Un site ou une application à lancer ? Racontez-le-moi dans le formulaire plus bas.</p>
+        <a class="btn" href="#contact" style="align-self:flex-start" data-en="Talk about my project">Parler de mon projet</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="methode">
+    <div class="head">
+      <h2 data-en="How we work">Comment on travaille</h2>
+      <p data-en="Four steps, in this order. You approve before I move to the next.">Quatre étapes, dans cet ordre. Vous validez avant que j'avance à la suivante.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li><h3 data-en="Brief">Brief</h3><p data-en="We define your goal, your audience and the essential features for launch.">On définit votre objectif, votre public et les fonctionnalités indispensables du départ.</p></li>
+      <li><h3 data-en="Design">Conception</h3><p data-en="I show you the pages and the data schema before writing code.">Je vous présente les pages et le schéma des données avant d'écrire le code.</p></li>
+      <li><h3 data-en="Development">Développement</h3><p data-en="I build with Laravel, one feature at a time, each tested before the next.">Je construis avec Laravel, une fonctionnalité à la fois, chacune testée avant la suivante.</p></li>
+      <li><h3 data-en="Launch">Mise en ligne</h3><p data-en="Deployment, checking forms and admin, then handover.">Déploiement, vérification des formulaires et de l'administration, puis prise en main.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="about">
+      <h2 data-en="About">À propos</h2>
+      <div>
+        <p data-en="I'm Ibrahim, a PHP / Laravel web developer in Bobo-Dioulasso. I study computer science, software engineering track, at Université Aube Nouvelle, and I build websites and platforms for the West African market.">Je m'appelle Ibrahim, je suis développeur web PHP / Laravel à Bobo-Dioulasso. J'étudie l'informatique, option génie logiciel, à l'Université Aube Nouvelle et je construis des sites et des plateformes pour le marché ouest-africain.</p>
+        <p data-en="I work with a method: a clear guide, every feature tested before the next. What I build has to work on your customers' phones and connections.">Je travaille en méthode : un guide clair, chaque fonctionnalité testée avant la suivante. Ce que je construis doit marcher sur les téléphones et les connexions de vos clients.</p>
+        <div class="stack" style="margin-top:1.5rem">
+          <span>PHP</span><span>Laravel</span><span>MySQL</span><span>Blade</span><span>Tailwind CSS</span><span>JavaScript</span><span>Git</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="head">
+      <h2 data-en="Let's talk about your project">Parlons de votre projet</h2>
+      <p data-en="Fill in these fields: the message is ready to copy and send through Malt messaging.">Remplissez ces champs : le message est prêt à être copié et envoyé par la messagerie Malt.</p>
+    </div>
+    <div class="brief">
+      <form id="brief" novalidate>
+        <div>
+          <label for="b-nom" data-en="Your name">Votre nom</label>
+          <input id="b-nom" type="text" placeholder="Votre nom" data-en-ph="Your name">
+        </div>
+        <div>
+          <label for="b-act" data-en="Your business or project">Votre activité ou projet</label>
+          <input id="b-act" type="text" placeholder="Ex. : application de livraison de repas" data-en-ph="e.g. a meal delivery app">
+        </div>
+        <div>
+          <label for="b-obj" data-en="Project type">Type de projet</label>
+          <select id="b-obj">
+            <option data-en="Showcase site">Site vitrine</option>
+            <option data-en="Site with admin area">Site avec espace d'administration</option>
+            <option data-en="Web application or platform">Application ou plateforme web</option>
+            <option data-en="Landing page">Landing page</option>
+            <option data-en="Other">Autre</option>
+          </select>
+        </div>
+        <div>
+          <label for="b-del" data-en="Desired timeline">Délai souhaité</label>
+          <select id="b-del">
+            <option data-en="Less than 1 week">Moins de 1 semaine</option>
+            <option data-en="1 to 2 weeks" selected>1 à 2 semaines</option>
+            <option data-en="More than 2 weeks">Plus de 2 semaines</option>
+            <option data-en="No constraint">Pas de contrainte</option>
+          </select>
+        </div>
+        <div>
+          <label for="b-msg" data-en="Details (optional)">Précisions (facultatif)</label>
+          <textarea id="b-msg" placeholder="Fonctionnalités souhaitées, exemples de sites que vous aimez, budget indicatif…" data-en-ph="Desired features, sites you like, rough budget…"></textarea>
+        </div>
+      </form>
+      <div class="out">
+        <span class="label" data-en="Your message">Votre message</span>
+        <pre id="msg"></pre>
+        <div class="row">
+          <button class="btn primary" id="copy" type="button" data-en="Copy message">Copier le message</button>
+          <a class="btn" id="malt" href="#" target="_blank" rel="noopener" hidden data-en="Open my Malt profile">Ouvrir mon profil Malt</a>
+          <span class="status" id="copy-status" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span data-en="Ibrahim · PHP / Laravel web developer · Bobo-Dioulasso">Ibrahim · Développeur web PHP / Laravel · Bobo-Dioulasso</span>
+    <span data-en="Available through Malt messaging">Disponible via la messagerie Malt</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // Colle ici le lien de ton profil Malt pour afficher le bouton.
+  var MALT_URL = "";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var lang = "fr";
+
+  var T = {
+    fr: {
+      hello: "Bonjour Ibrahim,",
+      intro: function (n, a) { return "Je m'appelle " + (n || "[votre nom]") + " et j'ai un projet web pour " + (a || "[votre activité ou projet]") + "."; },
+      type: "Type de projet : ", delay: "Délai souhaité : ", details: "Précisions : ",
+      ask: "Pouvez-vous me dire si vous êtes disponible et comment vous procédez ?", thanks: "Merci.",
+      copied: "Message copié.", select: "Texte sélectionné, copiez-le avec Ctrl+C.", step: "\"Étape\""
+    },
+    en: {
+      hello: "Hello Ibrahim,",
+      intro: function (n, a) { return "My name is " + (n || "[your name]") + " and I have a web project for " + (a || "[your business or project]") + "."; },
+      type: "Project type: ", delay: "Desired timeline: ", details: "Details: ",
+      ask: "Could you tell me if you're available and how you work?", thanks: "Thank you.",
+      copied: "Message copied.", select: "Text selected, copy it with Ctrl+C.", step: "\"Step\""
+    }
+  };
+
+  var texts = document.querySelectorAll("[data-en]");
+  var phs = document.querySelectorAll("[data-en-ph]");
+  for (var i = 0; i < texts.length; i++) texts[i].setAttribute("data-fr", texts[i].innerHTML);
+  for (var j = 0; j < phs.length; j++) phs[j].setAttribute("data-fr-ph", phs[j].getAttribute("placeholder"));
+
+  function build() {
+    var t = T[lang];
+    var lines = [t.hello, ""];
+    lines.push(t.intro($("b-nom").value.trim(), $("b-act").value.trim()));
+    lines.push(t.type + $("b-obj").options[$("b-obj").selectedIndex].textContent.toLowerCase() + ".");
+    lines.push(t.delay + $("b-del").options[$("b-del").selectedIndex].textContent.toLowerCase() + ".");
+    var m = $("b-msg").value.trim();
+    if (m) lines.push(t.details + m);
+    lines.push("", t.ask, "", t.thanks);
+    $("msg").textContent = lines.join("\n");
+  }
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    for (var i = 0; i < texts.length; i++) {
+      texts[i].innerHTML = l === "en" ? texts[i].getAttribute("data-en") : texts[i].getAttribute("data-fr");
+    }
+    for (var j = 0; j < phs.length; j++) {
+      phs[j].setAttribute("placeholder", l === "en" ? phs[j].getAttribute("data-en-ph") : phs[j].getAttribute("data-fr-ph"));
+    }
+    $("steps").style.setProperty("--stepword", T[l].step);
+    $("lang-fr").setAttribute("aria-pressed", l === "fr" ? "true" : "false");
+    $("lang-en").setAttribute("aria-pressed", l === "en" ? "true" : "false");
+    $("copy-status").textContent = "";
+    build();
+    try { localStorage.setItem("portfolio-lang", l); } catch (e) {}
+  }
+
+  ["b-nom", "b-act", "b-obj", "b-del", "b-msg"].forEach(function (id) {
+    $(id).addEventListener("input", build);
+    $(id).addEventListener("change", build);
+  });
+  $("lang-fr").addEventListener("click", function () { setLang("fr"); });
+  $("lang-en").addEventListener("click", function () { setLang("en"); });
+
+  $("copy").addEventListener("click", function () {
+    var text = $("msg").textContent;
+    var s = $("copy-status");
+    function ok() { s.textContent = T[lang].copied; }
+    function fallback() {
+      var r = document.createRange();
+      r.selectNodeContents($("msg"));
+      var sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(r);
+      s.textContent = T[lang].select;
+    }
+    try {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } catch (err) { fallback(); }
+  });
+
+  if (MALT_URL) { var a = $("malt"); a.href = MALT_URL; a.hidden = false; }
+
+  var saved = "fr";
+  try { saved = localStorage.getItem("portfolio-lang") || "fr"; } catch (e) {}
+  setLang(saved === "en" ? "en" : "fr");
+})();
+</script>
+
+</body></html>
